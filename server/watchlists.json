@@ -1,0 +1,11 @@
+{
+  "alice": [
+    {
+      "imdbID": "tt0372784",
+      "Title": "Batman Begins",
+      "Year": "2005",
+      "Type": "movie",
+      "Poster": "https://example.com/poster.jpg"
+    }
+  ]
+}
