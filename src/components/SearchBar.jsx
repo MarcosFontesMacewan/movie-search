@@ -24,18 +24,13 @@ export default function SearchBar({ onSearch }) {
 
     return (
         <form className="searchForm" onSubmit={handleSubmit}>
-            {/* TODO 15: 
-                Create a controlled input: 
-                - value should be inputValue 
-                - onChange should update inputValue 
-                - add a helpful placeholder
-            */
+            
             <input
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Enter movie title..."
-            />}
+            />
             <button type="submit" className="primary">Search Movies</button>
         </form>
     );

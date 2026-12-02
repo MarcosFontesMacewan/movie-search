@@ -104,12 +104,7 @@ export default function App() {
     <div className="page">
       <Header title="Movie Search" searchTerm={searchTerm} />
 
-      {/* TODO 10 DONE: 
-          Render SearchBar and pass handleSearch as onSearch
-          
-      */
-        <SearchBar onSearch={handleSearch} />
-      }
+      <SearchBar onSearch={handleSearch} />
 
       <main className="panel">
         {/* TODO 11A DONE: 
@@ -130,12 +125,6 @@ export default function App() {
           <MovieGrid movies={movies} addToWatchlist={addToWatchlist} />
         )}
 
-        {/* TODO 11B DONE: 
-            Add a watchlist section below the search results. 
-            - Show a heading such as "My Watchlist" 
-            - If watchlist.length === 0, show "No movies in watchlist yet." 
-            - Otherwise map through watchlist and render each saved movie 
-        */
         <section className="watchlist">
           <h2>My Watchlist</h2>
           {watchlist.length === 0 ? (
@@ -148,7 +137,6 @@ export default function App() {
             </ul>
           )}
         </section>
-          } 
       </main>
     </div>
   );
