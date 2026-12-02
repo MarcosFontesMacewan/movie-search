@@ -22,7 +22,7 @@ export default function AuthPage({ setLoggedInUser }) {
         // Include credentials: "include". 
         // Show the returned message in setMessage(...). 
         try {
-            const response = await fetch("http://localhost:3001/api/register", {
+            const response = await fetch("/api/register", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
@@ -49,7 +49,7 @@ export default function AuthPage({ setLoggedInUser }) {
         // 2. navigate("/app") 
         // Otherwise show the returned message. 
         try {
-            const response = await fetch("http://localhost:3001/api/login", {
+            const response = await fetch("/api/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",

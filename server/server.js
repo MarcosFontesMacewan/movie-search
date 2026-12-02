@@ -29,14 +29,7 @@ app.use(
     })
 );
 
-app.use(
-    session({
-        secret: "cmpt315_lab10_secret",
-        resave: false,
-        saveUninitialized: false,
-    })
-);
-
+app.set("trust proxy", 1); app.use( session({ secret: process.env.SESSION_SECRET, resave: false, saveUninitialized: false, cookie: { maxAge: 1000 * 60 * 60 * 2, httpOnly: true, sameSite: "lax", secure: "auto", }, }) );
 mongoose
     .connect(process.env.MONGODB_URI)
     .then(() => console.log("Connected to MongoDB Atlas"))
@@ -258,6 +251,8 @@ app.get("/api/report/count", requireLogin, async (req, res) => {
 // ==========================================
 // 6. Start the server
 // ========================================== 
+
+const fs = require("fs"); const path = require("path"); const clientDistPath = path.join(__dirname, "..", "client", "dist"); if (fs.existsSync(clientDistPath) && process.env.MODE === "production") { app.use(express.static(clientDistPath)); app.use((req, res, next) => { if (req.path.startsWith("/api")) return next(); res.sendFile(path.join(clientDistPath, "index.html")); }); }
 
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
